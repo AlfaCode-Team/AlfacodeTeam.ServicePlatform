@@ -1,0 +1,26 @@
+<Solution>
+  <!--
+    THE KERNEL AND WHAT DEPENDS ONLY ON THE KERNEL.
+
+    Everything here reaches the kernel by relative ProjectReference and needs no
+    package from anywhere, so this solution builds on a clone with no feed, no
+    token and no prior release. That is the property worth protecting: it is
+    what the default CI job builds.
+
+    The integration suite and the three samples that compose plugins are NOT
+    here. They need the twelve plugin packages, which are published from twelve
+    other repositories, and putting them in this solution would mean the kernel
+    could not be built until its own plugins had been released: a cycle with
+    no first step. They live in the Integration solution beside this one.
+  -->
+  <Folder Name="/src/">
+    <Project Path="src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kernel.Tests/Kernel.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Sample.Invoices/Sample.Invoices.csproj" />
+    <Project Path="samples/Sample.App/Sample.App.csproj" />
+  </Folder>
+</Solution>

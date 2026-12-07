@@ -1,0 +1,9 @@
+{
+  "name": "fault",
+  "solves": "fault.core",
+  "actions": [
+    { "name": "fault.domain", "handler": "KernelTests.Fixtures.FaultController@Domain" },
+    { "name": "fault.validation", "handler": "KernelTests.Fixtures.FaultController@Validation" },
+    { "name": "fault.unknown", "handler": "KernelTests.Fixtures.FaultController@Unknown" }
+  ]
+}

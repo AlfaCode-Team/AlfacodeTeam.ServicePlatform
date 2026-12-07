@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    No TargetFramework here: it comes from Directory.Build.props.
+    No PackageReference either: the module is Base Class Library only.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Sample.Invoices</RootNamespace>
+    <AssemblyName>Sample.Invoices</AssemblyName>
+    <Description>Sample module for the GDA kernel: invoices, end to end.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AlfacodeTeam.ServicePlatform.Kernel\AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The manifest travels INSIDE the assembly, because a compiled module has no
+      module.json next to its Provider. The LogicalName is what ManifestReader
+      looks for; without it MSBuild derives a name from the folder, and renaming
+      either silently moves the manifest.
+    -->
+    <EmbeddedResource Include="module.json">
+      <LogicalName>module.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

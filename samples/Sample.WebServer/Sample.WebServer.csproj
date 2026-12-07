@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sample.WebServer</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+    <PackageReference Include="Hkm.Plugin.Transport" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Http" Version="[$(HkmVersion)]" />
+  </ItemGroup>
+
+</Project>

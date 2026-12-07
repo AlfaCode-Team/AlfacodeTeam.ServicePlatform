@@ -1,0 +1,7 @@
+{
+  "name": "broken",
+  "solves": "broken.core",
+  "actions": [
+    { "name": "broken.run", "handler": "KernelTests.Fixtures.GreetingController@DoesNotExist" }
+  ]
+}

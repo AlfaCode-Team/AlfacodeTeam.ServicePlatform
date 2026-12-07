@@ -1,0 +1,25 @@
+<Solution>
+  <!--
+    WHAT COMPOSES THE PLUGINS, and therefore what needs them published first.
+
+    Server.Tests is a cross-plugin integration suite: a real socket, a real TLS
+    handshake, a real WebSocket close frame. It could not be split twelve ways
+    along with the plugins because its tests span them by design (routing and
+    templates in one file, static files and compression and JSON in another),
+    so it stayed here, and reaches the plugins as packages.
+
+    THIS SOLUTION IS RED UNTIL THE SET HAS BEEN RELEASED ONCE, and that is not a
+    defect to work around. The alternative is a cycle: the plugins need the
+    kernel package, so the kernel cannot need theirs to build. Build it after a
+    release, which is exactly when it has something to say.
+  -->
+  <Folder Name="/tests/">
+    <Project Path="tests/Kernel.Tests/Kernel.Tests.csproj" />
+    <Project Path="tests/Server.Tests/Server.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Sample.Service/Sample.Service.csproj" />
+    <Project Path="samples/Sample.WebServer/Sample.WebServer.csproj" />
+    <Project Path="samples/Sample.WebSite/Sample.WebSite.csproj" />
+  </Folder>
+</Solution>

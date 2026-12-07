@@ -1,0 +1,10 @@
+{
+  "name": "greeting",
+  "version": "1.0.0",
+  "solves": "greeting.core",
+  "requires": [],
+  "exposes": ["IGreetingService"],
+  "actions": [
+    { "name": "greeting.hello", "handler": "KernelTests.Fixtures.GreetingController@Hello" }
+  ]
+}

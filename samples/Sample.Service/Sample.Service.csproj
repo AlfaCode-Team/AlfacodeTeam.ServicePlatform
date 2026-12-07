@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A server that installs itself as a Windows service and serves HTTP and HTTPS.
+
+    TargetFramework is inherited (net10.0), NOT net10.0-windows: the service host
+    plugin guards its Win32 calls at the call site, so this sample builds and runs
+    on macOS and Linux too — "run" and "status" work there, and the install verbs
+    say what to do instead.
+
+    AssemblyName is the name an operator types, and it is also what gets registered
+    as the service's image path. Renaming it after an install leaves the SCM
+    pointing at a file that is no longer there.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sample.Service</RootNamespace>
+    <AssemblyName>Sample.Service</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+    <PackageReference Include="Hkm.Plugin.ServiceHost" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Transport" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Tls" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Http" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.HttpsRedirect" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.HttpRouting" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.StaticFiles" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Compression" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Json" Version="[$(HkmVersion)]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

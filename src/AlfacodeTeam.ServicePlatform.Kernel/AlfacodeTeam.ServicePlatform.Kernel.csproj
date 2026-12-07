@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      RootNamespace is AlfacodeTeam.ServicePlatform, NOT ...ServicePlatform.Kernel,
+      and the difference is deliberate.
+
+      The builder class is called Kernel, so its full name is
+      AlfacodeTeam.ServicePlatform.Kernel. If a NAMESPACE had that name too, every
+      reference to `Kernel` from inside the assembly would have to be disambiguated
+      between the type and the namespace — the classic "do not name a class after
+      its namespace" trap, and a steady source of CS0118/CS0426.
+
+      The PHP original is AlfacodeTeam\PhpServicePlatform\Kernel\Kernel and has the
+      same collision; PHP simply does not care, and C# does.
+
+      The ASSEMBLY is still named ...Kernel, because that is what the package is.
+    -->
+    <RootNamespace>AlfacodeTeam.ServicePlatform</RootNamespace>
+    <AssemblyName>AlfacodeTeam.ServicePlatform.Kernel</AssemblyName>
+    <Description>Gated Demand Architecture kernel for .NET: boot pipeline, scoped containers, actions, ports and events. UI-agnostic and Base Class Library only — no NuGet dependencies.</Description>
+
+    <!-- Version comes from HkmVersion in Directory.Build.props: one number for the set. -->
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+</Project>

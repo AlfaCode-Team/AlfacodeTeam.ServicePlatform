@@ -1,0 +1,8 @@
+{
+  "name": "config",
+  "solves": "config.core",
+  "config": [
+    { "key": "KERNEL_TEST_REQUIRED", "type": "string" },
+    { "key": "KERNEL_TEST_DEFAULTED", "type": "string", "required": false, "default": "fallback" }
+  ]
+}

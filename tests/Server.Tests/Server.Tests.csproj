@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The server plugins' test suite. Same console harness as Kernel.Tests, reached by
+    referencing that project rather than copying the harness — one place for it to
+    change, and a test project is a legitimate consumer of another's public types.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ServerTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Kernel.Tests/Kernel.Tests.csproj" />
+    <ProjectReference Include="../../src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+    <PackageReference Include="Hkm.Plugin.Transport" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Http" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.HttpRouting" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.StaticFiles" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Compression" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.WebSocket" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Json" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Templates" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Tls" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.HttpsRedirect" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.ServiceHost" Version="[$(HkmVersion)]" />
+  </ItemGroup>
+
+</Project>

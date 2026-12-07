@@ -1,0 +1,4 @@
+{
+  "name": "greeting-copy",
+  "solves": "greeting.core"
+}

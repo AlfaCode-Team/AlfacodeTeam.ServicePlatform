@@ -1,0 +1,5 @@
+{
+  "name": "orphan",
+  "solves": "orphan.core",
+  "requires": ["nothing.solves.this"]
+}

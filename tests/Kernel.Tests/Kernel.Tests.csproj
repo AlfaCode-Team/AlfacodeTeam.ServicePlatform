@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A console test runner, deliberately NOT xUnit/NUnit/MSTest: the solution is
+    Base Class Library only (see Directory.Build.props). Run it with
+    "dotnet run" against this project; exit code 0 means every test passed.
+    TargetFramework comes from Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>KernelTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+  </ItemGroup>
+
+  <!--
+    module.json fixtures. Each is embedded under an explicit LogicalName, and each
+    fixture module class names its resource with [ModuleManifestResource(...)], because
+    one test assembly holds several manifests and ManifestReader refuses to guess.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="Fixtures/greeting.module.json" LogicalName="Fixtures.greeting.module.json" />
+    <EmbeddedResource Include="Fixtures/greeting-duplicate.module.json" LogicalName="Fixtures.greeting-duplicate.module.json" />
+    <EmbeddedResource Include="Fixtures/drift.module.json" LogicalName="Fixtures.drift.module.json" />
+    <EmbeddedResource Include="Fixtures/config.module.json" LogicalName="Fixtures.config.module.json" />
+    <EmbeddedResource Include="Fixtures/orphan.module.json" LogicalName="Fixtures.orphan.module.json" />
+    <EmbeddedResource Include="Fixtures/broken-handler.module.json" LogicalName="Fixtures.broken-handler.module.json" />
+    <EmbeddedResource Include="Fixtures/bad-return.module.json" LogicalName="Fixtures.bad-return.module.json" />
+    <EmbeddedResource Include="Fixtures/fault.module.json" LogicalName="Fixtures.fault.module.json" />
+    <EmbeddedResource Include="Fixtures/pipeline.module.json" LogicalName="Fixtures.pipeline.module.json" />
+  </ItemGroup>
+
+</Project>

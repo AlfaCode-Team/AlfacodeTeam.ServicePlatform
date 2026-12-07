@@ -1,0 +1,7 @@
+{
+  "name": "badreturn",
+  "solves": "badreturn.core",
+  "actions": [
+    { "name": "badreturn.run", "handler": "KernelTests.Fixtures.BadReturnController@Run" }
+  ]
+}

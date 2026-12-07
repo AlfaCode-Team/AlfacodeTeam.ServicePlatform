@@ -1,0 +1,102 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{cs,csx}]
+indent_size = 4
+max_line_length = 110
+
+[*.{json,jsonc,yml,yaml,xml,csproj,props,targets,sln,slnx}]
+indent_size = 2
+
+[*.md]
+indent_size = 2
+# Two trailing spaces is a markdown line break, so they must survive.
+trim_trailing_whitespace = false
+
+[*.cs]
+
+# ── Style the code is actually written in ────────────────────────────────────
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+csharp_style_var_for_built_in_types = false:silent
+csharp_style_var_when_type_is_apparent = true:silent
+csharp_style_expression_bodied_methods = when_on_single_line:silent
+csharp_style_expression_bodied_properties = true:silent
+csharp_new_line_before_open_brace = all
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# ── Analyzer rules turned down, with the reason ──────────────────────────────
+# `AnalysisLevel=latest-recommended` is on, which is wanted. These specific
+# rules disagree with decisions the kernel makes deliberately, and leaving them
+# on would mean hundreds of warnings that train everyone to ignore warnings.
+
+# CA1062: validate arguments of public methods. The kernel already calls
+# ArgumentNullException.ThrowIfNull where a null is a real possibility; the
+# analyzer cannot see that through a helper and reports every parameter.
+dotnet_diagnostic.CA1062.severity = none
+
+# CA1031: do not catch general exception types. Four places catch broadly ON
+# PURPOSE and say why: the security gateway (a broken layer must not take the
+# application down), the error pipeline and its notifiers (a reporting failure
+# must not replace the failure being reported), and the event bus (one bad
+# listener must not stop the others).
+dotnet_diagnostic.CA1031.severity = none
+
+# CA1848 / CA2254: use LoggerMessage delegates and static log templates. Both
+# are about Microsoft.Extensions.Logging, which this kernel does not use — it
+# has its own ILoggerPort.
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA2254.severity = none
+
+# CA1303: do not pass literals as localized parameters. Boot failures and
+# container errors are developer-facing diagnostics, not user-facing strings;
+# they are deliberately long English sentences and are never localized.
+dotnet_diagnostic.CA1303.severity = none
+
+# CA1716: identifiers should not match keywords. `Error`, `Next` and friends
+# collide with reserved words in other .NET languages. This assembly is C#-only.
+dotnet_diagnostic.CA1716.severity = none
+
+# CA2227 / CA1819: collection properties should be read-only / not return
+# arrays. The manifest records are init-only by construction, which the analyzer
+# cannot see.
+dotnet_diagnostic.CA2227.severity = none
+dotnet_diagnostic.CA1819.severity = none
+
+# CA1510-CA1513: prefer the ThrowIfNull helpers. Already used; this fires on the
+# places where a CUSTOM message is the whole point of the throw.
+dotnet_diagnostic.CA1513.severity = suggestion
+
+# ── Rules kept LOUD, because each one catches a real bug in this codebase ────
+# CA2016: forward the CancellationToken. The pipeline threads one everywhere and
+# a stage that drops it is a window that will not close.
+dotnet_diagnostic.CA2016.severity = warning
+
+# CA2007: await without ConfigureAwait. This is a LIBRARY used from a UI
+# process; an await that resumes on the UI thread inside a service is how a
+# desktop application deadlocks.
+dotnet_diagnostic.CA2007.severity = warning
+
+# CA1001/CA2213: disposable fields. Ports hand out streams and locks, and a
+# leaked file handle on a user's machine means "the file is open in another
+# program" until they reboot.
+dotnet_diagnostic.CA1001.severity = warning
+dotnet_diagnostic.CA2213.severity = warning
+
+# CA1065: do not raise exceptions in unexpected locations (property getters).
+dotnet_diagnostic.CA1065.severity = warning
+
+[tests/**/*.cs]
+# A test harness asserts on failure paths and deliberately constructs broken
+# fixtures, so several of the rules above are noise there.
+# Underscores in test names are how a test says the rule it encodes.
+dotnet_diagnostic.CA1707.severity = none
+# No UI thread in a console test host, so ConfigureAwait is pointless there.
+dotnet_diagnostic.CA2007.severity = none

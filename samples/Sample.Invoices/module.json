@@ -1,0 +1,42 @@
+{
+  // The manifest is what the kernel reads to boot. Module.cs repeats solves,
+  // requires and exposes in code, and DetectManifestDriftStage fails the boot
+  // if the two disagree.
+  "name": "invoice",
+  "version": "1.0.0",
+  "solves": "invoice.generation",
+
+  // Empty on purpose: the sample is self-contained. A module that needed
+  // another domain would list its solves value here, and that domain would
+  // be pulled into every action's dependency graph.
+  "requires": [],
+
+  // Contract type simple names this module publishes. Bound with Bind(),
+  // not BindInternal().
+  "exposes": ["IInvoiceService"],
+
+  // Integration events this module dispatches after commit. Informational.
+  "emits": ["invoice.created"],
+
+  // Ports must be bound by the application before Build() returns. The
+  // transaction manager the service uses needs IDatabasePort, so a host that
+  // forgets to bind it fails at startup, not on the first invoice.
+  "ports": ["IDatabasePort"],
+
+  "actions": [
+    { "name": "invoice.create", "handler": "InvoiceController@Create",
+      "description": "Create an invoice for a customer." },
+    { "name": "invoice.get", "handler": "InvoiceController@Get",
+      "description": "Fetch one invoice by id." },
+    { "name": "invoice.pay", "handler": "InvoiceController@Pay",
+      "description": "Mark an invoice as paid." }
+  ],
+
+  // A setting with a default boots with no configuration supplied. Remove the
+  // default and the boot fails until INVOICE_DEFAULT_CURRENCY is set.
+  "config": [
+    { "key": "INVOICE_DEFAULT_CURRENCY", "type": "string", "required": true,
+      "default": "USD",
+      "description": "Currency used when a create request does not name one." }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TargetFramework comes from Directory.Build.props. No PackageReference. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sample.App</RootNamespace>
+    <AssemblyName>Sample.App</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AlfacodeTeam.ServicePlatform.Kernel\AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+    <ProjectReference Include="..\Sample.Invoices\Sample.Invoices.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+A static file served over both schemes by http.static, with an ETag and a 304 on
+a conditional request. Over HTTPS it also carries the HSTS header that
+http.https_redirect sets, and over plaintext it is never reached at all — the
+redirect middleware answers first.

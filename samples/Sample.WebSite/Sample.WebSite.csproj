@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The composed server: every plugin wired together, which is also the test that
+    the plugin split actually holds. Remove a ProjectReference and the feature goes
+    with it — nothing else stops building.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sample.WebSite</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/AlfacodeTeam.ServicePlatform.Kernel/AlfacodeTeam.ServicePlatform.Kernel.csproj" />
+    <PackageReference Include="Hkm.Plugin.Transport" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Http" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.HttpRouting" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.StaticFiles" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Compression" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.WebSocket" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Json" Version="[$(HkmVersion)]" />
+    <PackageReference Include="Hkm.Plugin.Templates" Version="[$(HkmVersion)]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="views/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
